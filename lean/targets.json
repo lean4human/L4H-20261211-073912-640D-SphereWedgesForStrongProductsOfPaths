@@ -24,6 +24,30 @@
           "value": "判定每个矩形国王图的独立复形是否都与球面楔同伦等价，将已知的有限宽度结论推广到任意正整数阶数的两条路径。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one is admissible. The examples on page ten include zero-dimensional spheres. Theorem Six provides contractible paths. The empty wedge is a point. Zero-vertex paths used in a proof on page nineteen are auxiliary.",
+        "correspondence": {
+          "conclusion": "For each pair there exists a wedge of standard spheres of potentially different nonnegative dimensions and a homotopy equivalence from the whole independence realization to it. An empty family models the contractible alternative.",
+          "correspondence": "The exact frozen manuscript clauses and Lean fragments cover universal positivity, vertex labels, all strong-product edge alternatives, the independent support realization, the wedge topology, boundary conventions and the homotopy-type assertion.",
+          "definitions": "Section Two, pages two and three defines paths, the strong product and the independence complex and identifies complexes with their geometric realizations. The finite coordinate model and ordinary wedge quotient faithfully represent those objects.",
+          "hypotheses": "The only input conditions are the two positive path orders. The original single-row and single-column discussion confirms that order one is included. There is no hereditary premise or upper bound.",
+          "reviewer": "site-review-OgBD2MZ1nQOIHp3lAC76mITS0dXHGN83j0MkhzG8tLQ",
+          "scope": "This is independent Question Thirty-five, posed by Carnero Bravo. Question Thirty-two quantifies over induced subgraphs and is stronger. Question Twenty-two instead asks about lexicographic products under hereditary input hypotheses.",
+          "source_statement": "Section Five, Question Thirty-five, on printed and PDF page nineteen asks whether the independence complex of the strong product of two paths always has the homotopy type of a wedge of spheres for all path orders."
+        },
+        "dependencies": "The target imports Mathlib and defines the graph relation and realization directly. Standard topological instances, the coinduced quotient topology and the continuous-map homotopy-equivalence type express the conclusion. No general proof is supplied by these definitions.",
+        "domains": "Two positive natural vertex counts, their finite ordinal product, real barycentric coordinates, a family of spheres of natural dimensions indexed by an arbitrary type, and their ordinary quotient space.",
+        "evidence": {
+          "audit_sha256": "bae71ba13bb20575cfd2ca274392c301f240f2f2915c3e38d3b44e0112400ca2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "49f21286d529b7c1d4e8513b4e00a66c5bc57e59be4fe3b2c0105dd01f3f173f"
+        },
+        "nonvacuity": "The pair of orders one and one meets both premises. For every positive pair a coordinate vertex is an independent singleton and gives a point in the realization. The quotient always includes the distinguished point.",
+        "preparer": "site-publication-3cb273aef331edfc75c09a84a6e77d179a619222",
+        "reviewer": "site-review-OgBD2MZ1nQOIHp3lAC76mITS0dXHGN83j0MkhzG8tLQ",
+        "source_sha256": "97cbb805bbab67be5e04dfd8d1b72e4b6f7d8825c660d10f3fd28e739a1a6188",
+        "target_digest": "3b3919bc4460be6ff1104f53e4166cb216c6584c3eb6957ea41db3cfc5a79716"
+      },
       "source": {
         "authors": [
           "Andrés Carnero Bravo"
@@ -34,7 +58,7 @@
         "revision": "3cb273aef331edfc75c09a84a6e77d179a619222",
         "sha256": "97cbb805bbab67be5e04dfd8d1b72e4b6f7d8825c660d10f3fd28e739a1a6188"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b3919bc4460be6ff1104f53e4166cb216c6584c3eb6957ea41db3cfc5a79716"
     }
   }

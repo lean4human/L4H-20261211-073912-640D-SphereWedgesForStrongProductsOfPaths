@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex case is included for either factor, as discussed on page ten. The zero-vertex graph is used as auxiliary notation on page nineteen.",
+      "clause": "positive-path-orders",
+      "conclusion": "The wedge homotopy-type conclusion is required for each pair satisfying the two positivity premises.",
+      "definitions": "The vertex counts are the positive orders of the paths defined in Section Two, page two.",
+      "dependencies": "Only the natural-number order and the finite ordinals indexed by the two orders are needed for these parameters.",
+      "hypotheses": "Both strict positivity premises are explicit and the statement makes no additional width or hereditary assumption.",
+      "nonvacuity": "Both parameters can equal one, and any positive pair supplies a nonempty finite vertex set.",
+      "quantifiers": "The two natural numbers are independently universally quantified and no ordering between them is imposed.",
+      "scope_and_credit": "Carnero Bravo originally asks the unrestricted positive-order question in Section Five, Question Thirty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An ordinal of size one has precisely one label and has no successive distinct pair. This yields the single-row or single-column graph.",
+      "clause": "path-and-product-vertices",
+      "conclusion": "The product vertex type and path adjacency reproduce the vertex and edge data of the two path factors.",
+      "definitions": "Adding one identifies each zero-based finite ordinal with the one-based path labels, preserving adjacency of successive integers.",
+      "dependencies": "Finite ordinal arithmetic and coordinate equality suffice for the data, with Mathlib providing the finite types.",
+      "hypotheses": "The positive order assumptions ensure each path has at least one label. There are no extra edge or vertex restrictions.",
+      "nonvacuity": "Every pair of positive orders supplies at least one product vertex, hence ordinary finite simplicial realization is available.",
+      "quantifiers": "Each path uses all labels up to its given order and every ordered pair of those labels is a product vertex.",
+      "scope_and_credit": "The definitions are those in Section Two, page two, with the explicit strong-product context on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical vertices satisfy none of the three alternatives. A one-vertex factor suppresses movement in that coordinate without suppressing the other.",
+      "clause": "strong-product-edges",
+      "conclusion": "The relation is precisely the union of the categorical and Cartesian product edge sets. Its symmetry follows from the two directions of path adjacency.",
+      "definitions": "The first two alternatives move along exactly one path and keep the other coordinate equal. The third moves along both paths.",
+      "dependencies": "The edge relation uses only path adjacency and equality of the two finite coordinates. No stronger graph product is imported.",
+      "hypotheses": "For distinct vertices the two coordinate-distance bounds permit exactly these three alternatives. The successive-label relation excludes equality.",
+      "nonvacuity": "The width-one two-vertex grid has its unique edge, and the two-by-two grid has all six edges, consistent with page ten.",
+      "quantifiers": "The adjacency relation applies to every ordered pair of product vertices with both coordinates within their finite domains.",
+      "scope_and_credit": "Section Two, page two defines the strong product by this union. Section Five, page ten identifies this graph with the rectangular king graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton independent set yields a coordinate vertex. Zero coefficients allow all lower-dimensional faces without allowing the empty support as a point.",
+      "clause": "independence-realization",
+      "conclusion": "This constructs the geometric realization of the independence complex of the entire strong product graph as a subspace of real coordinate space.",
+      "definitions": "The conditions describe the union of the closed geometric simplices of all nonempty independent vertex sets, with the inherited product topology.",
+      "dependencies": "Mathlib supplies the finite sum, real topology, function topology and subtype topology. No equivalence or specialized complex theorem is assumed.",
+      "hypotheses": "The finite set of coordinates makes the sum finite. The total weight is one, so the positive support is nonempty and its weights form barycentric coordinates.",
+      "nonvacuity": "A unit-coordinate weight exists at every product vertex because strong adjacency is irreflexive, so the realization is nonempty for every positive pair.",
+      "quantifiers": "Every coordinate of the real weight function is constrained and every pair in its strictly positive support is tested for nonadjacency.",
+      "scope_and_credit": "Section Two, pages two and three identify complexes with their realizations and define independence by absence of adjacent pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The added distinguished point makes the empty family a point. Different dimensions and zero-dimensional spheres need no exceptional construction.",
+      "clause": "ordinary-sphere-wedge",
+      "conclusion": "Coinduction along the quotient map equips this carrier with the ordinary wedge topology, so the output is one pointed wedge of spheres.",
+      "definitions": "The sphere of dimension d is the unit sphere in Euclidean space of dimension d plus one. The carrier is the topological coproduct with an extra point.",
+      "dependencies": "The construction uses Mathlib metric spheres, sum and sigma topologies and the standard coinduced quotient topology, without a hereditary or suspension premise.",
+      "hypotheses": "The relation identifies precisely the distinguished point and all sphere basepoints. Lean Quot generates the equivalence relation, retaining every other point individually.",
+      "nonvacuity": "Each unit Euclidean sphere in positive ambient dimension has a unit-coordinate basepoint. For an empty index type the basepoint family is vacuous and the quotient is inhabited.",
+      "quantifiers": "For each input pair the witnesses comprise an index type, an independently chosen natural dimension for each index, and a basepoint for each unit sphere.",
+      "scope_and_credit": "The ordinary wedge interpretation follows the SP alternative on page three and the whole-graph homotopy-type question on page nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Page ten treats the one-by-two grid as a zero-sphere and the two-by-two grid as a wedge of three zero-spheres. Theorem Six on page three exhibits contractible path cases.",
+      "clause": "wedge-boundary-conventions",
+      "conclusion": "The existential witness can represent contractible homotopy type by the empty wedge, or a genuine ordinary wedge with any permitted dimensions.",
+      "definitions": "The extra Unit summand supplies exactly the point for the empty wedge. The sphere construction permits ambient dimension one, yielding two points when the sphere dimension is zero.",
+      "dependencies": "The same quotient construction handles all these cases without a separate dimension restriction, artificial common dimension, or additional imported theorem.",
+      "hypotheses": "The definition requires a chosen basepoint only for indices that exist, and imposes no positive lower bound on their dimensions.",
+      "nonvacuity": "The unit summand witnesses a point even for an empty family. The low-order examples show why the conventions are mathematically necessary.",
+      "quantifiers": "The family of sphere indices has no nonemptiness or finiteness premise. Dimensions vary freely over the natural numbers with zero included.",
+      "scope_and_credit": "These conventions preserve Carnero Bravo’s path examples and the Corollary Thirty-four homotopy-type result. They do not claim that the general question is solved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion allows contractible and disconnected zero-sphere cases by the preceding wedge conventions, including the smallest orders. It makes no assertion about a vertexless graph.",
+      "clause": "homotopy-type-conclusion",
+      "conclusion": "Nonemptiness of the homotopy-equivalence type asserts exactly the existence of an equivalence in the affirmative direction of Question Thirty-five.",
+      "definitions": "The mathlib homotopy-equivalence notation represents continuous maps inverse up to homotopy. The wedge is the coinduced quotient just defined.",
+      "dependencies": "Only the declared graph, realization, quotient and Mathlib homotopy-equivalence machinery enter the target. The theorem statement has no upstream proof dependency.",
+      "hypotheses": "There is no input assumption asking for the desired wedge type. The only premises are the independently positive path orders.",
+      "nonvacuity": "The realization and wedge are both inhabited. The question is about their actual homotopy types and does not become true by an empty quantifier domain.",
+      "quantifiers": "For each positive pair of path orders an existential wedge model is required. The homotopy equivalence is between the whole graph realization and that model.",
+      "scope_and_credit": "Corollary Thirty-four establishes a bounded-width special case. Question Thirty-two is a stronger hereditary question whose affirmative answer implies this one in the paper. Question Twenty-two concerns a different product.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "49f21286d529b7c1d4e8513b4e00a66c5bc57e59be4fe3b2c0105dd01f3f173f",
+  "repository": "lean4human/L4H-20261211-073912-640D-SphereWedgesForStrongProductsOfPaths",
+  "reviewer_operation": "site-review-OgBD2MZ1nQOIHp3lAC76mITS0dXHGN83j0MkhzG8tLQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed second arXiv version directly and matched its author, Section Two definitions, Section Five examples and the complete Question Thirty-five on page nineteen against the decoded bilingual statement and the exact frozen manuscript and Lean bytes. The seven clauses cover the respective quantifiers, graph vertices, graph edges, simplicial realization, ordinary wedge construction, boundary conventions and homotopy-equivalence conclusion. The manuscript contains the whole-graph question with no width bound, hereditary hypothesis, extra suspension or disjoint-union conclusion. The proof of Corollary Thirty-four is partial evidence only, and the existing fixed resolution of Question Twenty-two concerns the lexicographic product. Both references retain their correct scope.",
+  "source_digest": "97cbb805bbab67be5e04dfd8d1b72e4b6f7d8825c660d10f3fd28e739a1a6188",
+  "target_id": "proposition"
+}
