@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $n,m$",
+      "id": "positive-path-orders",
+      "lean_fragment": "∀ (n m : ℕ), 0 < n → 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The path $P_n$ has vertex set $\\{1,\\ldots,n\\}$, with edges joining consecutive integers. The strong product $P_n \\boxtimes P_m$ has vertex set $\\{1,\\ldots,n\\}\\times\\{1,\\ldots,m\\}$.",
+      "id": "path-and-product-vertices",
+      "lean_fragment": "let Vertex := Fin n × Fin m\n    let pathAdj : ℕ → ℕ → Prop := fun i j => i + 1 = j ∨ j + 1 = i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices $(i,j)$ and $(i',j')$ are adjacent exactly when $|i-i'|\\le 1$ and $|j-j'|\\le 1$.",
+      "id": "strong-product-edges",
+      "lean_fragment": "let strongAdj : Vertex → Vertex → Prop := fun x y =>\n      (pathAdj x.1.val y.1.val ∧ x.2 = y.2) ∨\n      (x.1 = y.1 ∧ pathAdj x.2.val y.2.val) ∨\n      (pathAdj x.1.val y.1.val ∧ pathAdj x.2.val y.2.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$, the simplices of $I(G)$ are the sets of vertices containing no adjacent pair.",
+      "id": "independence-realization",
+      "lean_fragment": "let IndependenceSpace := {w : Vertex → ℝ //\n      (∀ v, 0 ≤ w v) ∧ (∑ v, w v) = 1 ∧\n      (∀ v z, 0 < w v → 0 < w z → ¬ strongAdj v z)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A wedge of spheres is the space obtained by identifying the chosen basepoints of the spheres to a single point and giving the result the quotient topology.",
+      "id": "ordinary-sphere-wedge",
+      "lean_fragment": "let Sphere : ℕ → Type := fun d =>\n      ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) (1 : ℝ))\n    ∃ (J : Type u) (dim : J → ℕ) (base : ∀ j, Sphere (dim j)),\n      let Carrier := Unit ⊕ (Σ j : J, Sphere (dim j))\n      let isBase : Carrier → Prop := fun x =>\n        match x with\n        | Sum.inl _ => True\n        | Sum.inr s => s.2 = base s.1\n      let glue : Carrier → Carrier → Prop := fun x y => isBase x ∧ isBase y\n      letI : TopologicalSpace Unit := ⊥\n      letI : TopologicalSpace (Quot glue) :=\n        TopologicalSpace.coinduced (Quot.mk glue) (inferInstance : TopologicalSpace Carrier)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The wedge may be empty, in which case it is a point. Zero-dimensional spheres are allowed, and the sphere dimensions may vary.",
+      "id": "wedge-boundary-conventions",
+      "lean_fragment": "∃ (J : Type u) (dim : J → ℕ) (base : ∀ j, Sphere (dim j)),\n      let Carrier := Unit ⊕ (Σ j : J, Sphere (dim j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the geometric realization $\\lvert I(P_n \\boxtimes P_m)\\rvert$ homotopy equivalent to a wedge of spheres?",
+      "id": "homotopy-type-conclusion",
+      "lean_fragment": "Nonempty (IndependenceSpace ≃ₕ Quot glue)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3cb273aef331edfc75c09a84a6e77d179a619222",
+  "reading": {
+    "en": {
+      "contribution": "The target records the whole-graph question for every pair of positive path orders. It describes the geometric realization through independent barycentric support and the sphere wedge through the quotient that identifies the chosen basepoints.",
+      "credit": "Andrés Carnero Bravo posed Question Thirty-five in Section Five of the second arXiv version of On independence complexes of graph products, November 2025. Corollary Thirty-four establishes the bounded-width result for a path with at most eight vertices. The paper records the implication from an affirmative answer to its hereditary Question Thirty-two.",
+      "motivation": "Determine the homotopy types of independence complexes of arbitrary rectangular king graphs. The original paper proves the wedge conclusion for bounded width, and asks whether it holds without that restriction.",
+      "statement": "For every pair of positive integers $n,m$, is the geometric realization $\\lvert I(P_n \\boxtimes P_m)\\rvert$ homotopy equivalent to a wedge of spheres?\n\nThe wedge may be empty, in which case it is a point. Zero-dimensional spheres are allowed, and the sphere dimensions may vary.",
+      "title": "Wedges of spheres in independence complexes of strong products of paths"
+    },
+    "zh": {
+      "contribution": "冻结命题明确记录任意两条正阶路径的强积图整体独立复形问题，用正支撑独立的重心坐标表示几何实现，用粘合各选定基点的商拓扑表示球面楔。",
+      "credit": "安德烈斯·卡内罗·布拉沃于二〇二五年十一月的论文 On independence complexes of graph products 的第二版第五节提出第三十五问，并在推论三十四证明一条路径至多有八个顶点的情形。原文还指出第三十二问的遗传结论若成立则能推出第三十五问的肯定答案。",
+      "motivation": "研究任意正整数长宽的矩形国王图的独立复形同伦型。原论文证明了有限宽度时的球面楔结论，并询问去掉宽度限制后是否仍成立。",
+      "statement": "对任意正整数 $n,m$，路径强积图的独立复形的几何实现 $\\lvert I(P_n \\boxtimes P_m)\\rvert$ 是否总与某个球面楔同伦等价？\n\n允许空楔（一个点），也允许零维球面。各球面的维数可以不同。",
+      "title": "路径强积图的独立复形是否都是球面楔"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073912-640D-SphereWedgesForStrongProductsOfPaths",
+  "review_scope": {
+    "boundary_cases": "Order one is admissible. The examples on page ten include zero-dimensional spheres. Theorem Six provides contractible paths. The empty wedge is a point. Zero-vertex paths used in a proof on page nineteen are auxiliary.",
+    "correspondence": {
+      "conclusion": "For each pair there exists a wedge of standard spheres of potentially different nonnegative dimensions and a homotopy equivalence from the whole independence realization to it. An empty family models the contractible alternative.",
+      "correspondence": "The exact frozen manuscript clauses and Lean fragments cover universal positivity, vertex labels, all strong-product edge alternatives, the independent support realization, the wedge topology, boundary conventions and the homotopy-type assertion.",
+      "definitions": "Section Two, pages two and three defines paths, the strong product and the independence complex and identifies complexes with their geometric realizations. The finite coordinate model and ordinary wedge quotient faithfully represent those objects.",
+      "hypotheses": "The only input conditions are the two positive path orders. The original single-row and single-column discussion confirms that order one is included. There is no hereditary premise or upper bound.",
+      "reviewer": "site-review-OgBD2MZ1nQOIHp3lAC76mITS0dXHGN83j0MkhzG8tLQ",
+      "scope": "This is independent Question Thirty-five, posed by Carnero Bravo. Question Thirty-two quantifies over induced subgraphs and is stronger. Question Twenty-two instead asks about lexicographic products under hereditary input hypotheses.",
+      "source_statement": "Section Five, Question Thirty-five, on printed and PDF page nineteen asks whether the independence complex of the strong product of two paths always has the homotopy type of a wedge of spheres for all path orders."
+    },
+    "dependencies": "The target imports Mathlib and defines the graph relation and realization directly. Standard topological instances, the coinduced quotient topology and the continuous-map homotopy-equivalence type express the conclusion. No general proof is supplied by these definitions.",
+    "domains": "Two positive natural vertex counts, their finite ordinal product, real barycentric coordinates, a family of spheres of natural dimensions indexed by an arbitrary type, and their ordinary quotient space.",
+    "nonvacuity": "The pair of orders one and one meets both premises. For every positive pair a coordinate vertex is an independent singleton and gives a point in the realization. The quotient always includes the distinguished point.",
+    "preparer": "site-publication-3cb273aef331edfc75c09a84a6e77d179a619222",
+    "reviewer": "site-review-OgBD2MZ1nQOIHp3lAC76mITS0dXHGN83j0MkhzG8tLQ",
+    "source_sha256": "97cbb805bbab67be5e04dfd8d1b72e4b6f7d8825c660d10f3fd28e739a1a6188",
+    "target_digest": "3b3919bc4460be6ff1104f53e4166cb216c6584c3eb6957ea41db3cfc5a79716"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrés Carnero Bravo"
+    ],
+    "locator": "Section Five, Question Thirty-five, page nineteen of the second arXiv version. The path, strong product and independence complex are defined in Section Two, pages two and three.",
+    "path": "README.md",
+    "prior_credit": "Andrés Carnero Bravo posed the question and proved the wedge conclusion when one path has at most eight vertices, using interchange of the two factors. The paper also records that an affirmative answer to its Question Thirty-two would imply an affirmative answer here.",
+    "revision": "3cb273aef331edfc75c09a84a6e77d179a619222",
+    "sha256": "97cbb805bbab67be5e04dfd8d1b72e4b6f7d8825c660d10f3fd28e739a1a6188"
+  },
+  "source_digest": "97cbb805bbab67be5e04dfd8d1b72e4b6f7d8825c660d10f3fd28e739a1a6188",
+  "sources": {
+    "README.md": {
+      "sha256": "97cbb805bbab67be5e04dfd8d1b72e4b6f7d8825c660d10f3fd28e739a1a6188"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ContinuousMap\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 0 < n → 0 < m →\n    let Vertex := Fin n × Fin m\n    let pathAdj : ℕ → ℕ → Prop := fun i j => i + 1 = j ∨ j + 1 = i\n    let strongAdj : Vertex → Vertex → Prop := fun x y =>\n      (pathAdj x.1.val y.1.val ∧ x.2 = y.2) ∨\n      (x.1 = y.1 ∧ pathAdj x.2.val y.2.val) ∨\n      (pathAdj x.1.val y.1.val ∧ pathAdj x.2.val y.2.val)\n    let IndependenceSpace := {w : Vertex → ℝ //\n      (∀ v, 0 ≤ w v) ∧ (∑ v, w v) = 1 ∧\n      (∀ v z, 0 < w v → 0 < w z → ¬ strongAdj v z)}\n    let Sphere : ℕ → Type := fun d =>\n      ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) (1 : ℝ))\n    ∃ (J : Type u) (dim : J → ℕ) (base : ∀ j, Sphere (dim j)),\n      let Carrier := Unit ⊕ (Σ j : J, Sphere (dim j))\n      let isBase : Carrier → Prop := fun x =>\n        match x with\n        | Sum.inl _ => True\n        | Sum.inr s => s.2 = base s.1\n      let glue : Carrier → Carrier → Prop := fun x y => isBase x ∧ isBase y\n      letI : TopologicalSpace Unit := ⊥\n      letI : TopologicalSpace (Quot glue) :=\n        TopologicalSpace.coinduced (Quot.mk glue) (inferInstance : TopologicalSpace Carrier)\n      Nonempty (IndependenceSpace ≃ₕ Quot glue)\n",
+    "state": "preparing",
+    "target_digest": "3b3919bc4460be6ff1104f53e4166cb216c6584c3eb6957ea41db3cfc5a79716"
+  },
+  "target_id": "proposition"
+}
