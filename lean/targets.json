@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073912-640D-SphereWedgesForStrongProductsOfPaths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $n,m$, is the geometric realization $\\lvert I(P_n \\boxtimes P_m)\\rvert$ homotopy equivalent to a wedge of spheres?\n\nThe wedge may be empty, in which case it is a point. Zero-dimensional spheres are allowed, and the sphere dimensions may vary.",
+          "title": "Wedges of spheres in independence complexes of strong products of paths",
+          "value": "Determine whether the independence complex of every rectangular king graph is homotopy equivalent to a wedge of spheres, extending the conclusion known for bounded widths to arbitrary positive path orders."
+        },
+        "zh": {
+          "statement": "对任意正整数 $n,m$，路径强积图的独立复形的几何实现 $\\lvert I(P_n \\boxtimes P_m)\\rvert$ 是否总与某个球面楔同伦等价？\n\n允许空楔（一个点），也允许零维球面。各球面的维数可以不同。",
+          "title": "路径强积图的独立复形是否都是球面楔",
+          "value": "判定每个矩形国王图的独立复形是否都与球面楔同伦等价，将已知的有限宽度结论推广到任意正整数阶数的两条路径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrés Carnero Bravo"
+        ],
+        "locator": "Section Five, Question Thirty-five, page nineteen of the second arXiv version. The path, strong product and independence complex are defined in Section Two, pages two and three.",
+        "path": "README.md",
+        "prior_credit": "Andrés Carnero Bravo posed the question and proved the wedge conclusion when one path has at most eight vertices, using interchange of the two factors. The paper also records that an affirmative answer to its Question Thirty-two would imply an affirmative answer here.",
+        "revision": "3cb273aef331edfc75c09a84a6e77d179a619222",
+        "sha256": "97cbb805bbab67be5e04dfd8d1b72e4b6f7d8825c660d10f3fd28e739a1a6188"
+      },
+      "state": "preparing",
+      "target_digest": "3b3919bc4460be6ff1104f53e4166cb216c6584c3eb6957ea41db3cfc5a79716"
+    }
+  }
 }
